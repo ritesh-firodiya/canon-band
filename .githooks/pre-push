@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs before every push: the plugin tests and the type check. A missing tool
+# stops the push and says what to install; it never lets a push through unchecked.
+set -e
+fail() { echo "pre-push: $1" >&2; exit 1; }
+command -v claude >/dev/null 2>&1 || fail "claude is not installed; the plugin tests need it"
+command -v pnpm >/dev/null 2>&1 || fail "pnpm is not installed"
+[ -x node_modules/.bin/tsc ] || fail "typescript is missing; run pnpm install"
+[ -f .claude-plugin/types/tsconfig.json ] || fail "the engine types are missing; load the mod once (claude --plugin-dir .) so Claude Code writes .claude-plugin/types"
+pnpm test
+pnpm typecheck

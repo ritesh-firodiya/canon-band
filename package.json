@@ -11,6 +11,7 @@
   },
   "packageManager": "pnpm@12.3.4",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "test": "claude plugin test . && node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit"
   },
