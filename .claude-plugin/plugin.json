@@ -1,7 +1,7 @@
 {
   "name": "canon-band",
   "version": "10.0.0",
-  "description": "Usage above the Claude Code prompt, short plain replies, and a yes before anything risky.",
+  "description": "Your Claude Code usage above the prompt, and short plain replies.",
   "types": "./hooks/band/types.d.ts",
   "author": {
     "name": "Ritesh Firodiya"

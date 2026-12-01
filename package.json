@@ -2,7 +2,7 @@
   "name": "canon-band",
   "version": "10.0.0",
   "private": true,
-  "description": "Usage above the Claude Code prompt, short plain replies, and a yes before anything risky.",
+  "description": "Your Claude Code usage above the prompt, and short plain replies.",
   "license": "MIT",
   "author": "Ritesh Firodiya",
   "repository": {
@@ -11,7 +11,7 @@
   },
   "packageManager": "pnpm@12.3.4",
   "scripts": {
-    "test": "claude plugin test .",
+    "test": "claude plugin test . && node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

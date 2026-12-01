@@ -51,7 +51,8 @@ canon (rules, knowledge, checks and standards) moved into
 
 The mod is a Claude Code hooks module in `hooks/band/`: `register.tsx` draws and
 hooks, `facts.ts` holds the pure logic and `prices.ts` the public list prices that price the cache. Run the tests with
-`pnpm test` (it runs `claude plugin test .`).
+`pnpm test` (it runs `claude plugin test .`, then the manifest checks under
+`tests/`) and the types with `pnpm typecheck`.
 
 Cache and usage logic follow ribbon (MIT, robonuggets/ribbon).
 
