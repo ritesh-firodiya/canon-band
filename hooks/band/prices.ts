@@ -10,10 +10,13 @@ export interface Price {
 
 const price = (input: number, write5m: number, write1h: number, cacheRead: number, output: number): Price => ({ input, write5m, write1h, cacheRead, output })
 
+/** The day the table below was read from the public pricing page. A test fails once it is 60 days old. */
+export const PRICES_READ_ON = '2026-11-02'
+
 const HAIKU_LARGE_PROMPT = 100_000
 const HAIKU_LARGE = price(0.5, 0.625, 1, 0.05, 2.5)
 
-// USD per million tokens, from platform.claude.com/docs/en/about-claude/pricing on 2026-11-02.
+// USD per million tokens, from platform.claude.com/docs/en/about-claude/pricing on PRICES_READ_ON.
 // shortcut: fast mode and US-only inference are priced as standard, add them when a report needs them.
 const PRICES: [string, Price][] = (
   [
