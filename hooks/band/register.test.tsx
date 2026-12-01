@@ -121,7 +121,7 @@ test('a narrow terminal uses two rows', () => {
 })
 
 test('a click on a short item says what it means in one line', () => {
-  const base = { isAwake: false, size: 'M' as const, sessionUsd: 1.2, windows: windowViews([{ kind: 'seven_day', percentUsed: 91, resetsAt: '2026-11-05T09:00:00Z' }], Date.parse('2026-11-02T00:00:00Z')), context: contextView({ tokens: 80_000, window: 200_000, percent: 40 }), breakdown: null, cache: null }
+  const base = { isAwake: false, size: 'M' as const, sessionUsd: 1.2, windows: windowViews([{ kind: 'seven_day', percentUsed: 91, resetsAt: '2026-11-05T09:00:00Z' }], Date.parse('2026-11-02T00:00:00Z')), context: contextView({ tokens: 80_000, window: 200_000, percent: 40 }), breakdown: null, cache: null, effort: null, monthUsd: 0, budget: null }
   expect(infoLine('awake', base)).toContain('not keeping the Mac awake')
   expect(infoLine('awake', { ...base, isAwake: true })).toContain('will not sleep')
   expect(infoLine('size', base)).toContain('short bullet list')
@@ -198,9 +198,9 @@ test('the reply size starts at S, a click moves it on, and only a typed prompt c
   await ui.press({ key: 'size' })
   expect(await ui.find({ type: 'Text', text: /^M$/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /Reply size M/ })).toBeDefined()
-  await $.prompt.submit({ text: 'why?', origin: { kind: 'composer' } })
-  await $.prompt.submit({ text: '/clear', origin: { kind: 'composer' } })
-  await $.prompt.submit({ text: 'run the turn', origin: { kind: 'sdk' } })
+  await $.prompt.submit({ text: 'why?', origin: { kind: 'composer' }, wait: false })
+  await $.prompt.submit({ text: '/clear', origin: { kind: 'composer' }, wait: false })
+  await $.prompt.submit({ text: 'run the turn', origin: { kind: 'sdk' }, wait: false })
   expect(seen[0]?.at(-1)).toContain('Reply size M')
   expect(seen[0]?.at(-1)).not.toContain('Recommend:')
   expect(seen[1]).toBeUndefined()

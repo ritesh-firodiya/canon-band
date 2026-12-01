@@ -11,6 +11,10 @@
   },
   "packageManager": "pnpm@12.3.4",
   "scripts": {
-    "test": "claude plugin test ."
+    "test": "claude plugin test .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
   }
 }
